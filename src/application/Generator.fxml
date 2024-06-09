@@ -10,7 +10,7 @@
    <top>
       <AnchorPane prefHeight="129.0" prefWidth="859.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="292.0" layoutY="43.0" prefHeight="44.0" prefWidth="275.0" text="Password Generator" textAlignment="CENTER" textFill="WHITE">
+            <Label layoutX="292.0" layoutY="43.0" prefHeight="44.0" text="Password Generator" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font size="28.0" />
                </font>

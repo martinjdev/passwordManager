@@ -12,17 +12,17 @@
    <center>
       <AnchorPane prefHeight="526.0" prefWidth="682.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="3.0" layoutY="124.0" prefHeight="36.0" prefWidth="126.0" text="Domain: " textFill="WHITE">
+            <Label layoutX="3.0" layoutY="124.0" prefHeight="36.0" text="Domain: " textFill="WHITE">
                <font>
                   <Font size="25.0" />
                </font>
             </Label>
-            <Label layoutX="-1.0" layoutY="314.0" prefHeight="36.0" prefWidth="130.0" text="Password" textFill="WHITE">
+            <Label layoutX="-1.0" layoutY="314.0" prefHeight="36.0" text="Password" textFill="WHITE">
                <font>
                   <Font size="25.0" />
                </font>
             </Label>
-            <Label layoutX="4.0" layoutY="220.0" prefHeight="36.0" prefWidth="125.0" text="Username: " textFill="WHITE">
+            <Label layoutX="4.0" layoutY="220.0" prefHeight="36.0" text="Username: " textFill="WHITE">
                <font>
                   <Font size="25.0" />
                </font>
@@ -32,22 +32,22 @@
                   <Font size="60.0" />
                </font>
             </Label>
-            <TextField fx:id="entrydomain" layoutX="129.0" layoutY="123.0" prefHeight="38.0" prefWidth="178.0" promptText="Domain">
+            <TextField fx:id="entrydomain" layoutX="159.0" layoutY="123.0" prefHeight="38.0" prefWidth="178.0" promptText="Domain">
                <font>
                   <Font size="18.0" />
                </font>
             </TextField>
-            <TextField fx:id="entryuser" layoutX="129.0" layoutY="220.0" prefHeight="38.0" prefWidth="178.0" promptText="User / Email . . . .">
+            <TextField fx:id="entryuser" layoutX="159.0" layoutY="220.0" prefHeight="38.0" prefWidth="178.0" promptText="User / Email . . . .">
                <font>
                   <Font size="18.0" />
                </font>
             </TextField>
-            <Button layoutX="139.0" layoutY="376.0" mnemonicParsing="false" onAction="#switchTomainpass" prefHeight="59.0" prefWidth="157.0" text="Save &amp; Exit">
+            <Button layoutX="169.0" layoutY="376.0" mnemonicParsing="false" onAction="#switchTomainpass" prefHeight="59.0" prefWidth="157.0" text="Save &amp; Exit">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
-            <PasswordField fx:id="entrypass" layoutX="130.0" layoutY="312.0" prefHeight="39.0" prefWidth="176.0" promptText="Password . . . .">
+            <PasswordField fx:id="entrypass" layoutX="160.0" layoutY="312.0" prefHeight="39.0" prefWidth="176.0" promptText="Password . . . .">
                <font>
                   <Font size="18.0" />
                </font>
