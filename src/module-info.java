@@ -1,8 +1,7 @@
-module PasswordManager {
-	requires javafx.controls;
-	requires javafx.fxml;
-	requires javafx.graphics;
-	requires javafx.base;
-	
-	opens application to javafx.graphics, javafx.fxml;
+module passwordmanager {
+    requires transitive javafx.controls;
+    requires javafx.fxml;
+
+    exports passwordmanager to javafx.graphics;
+    opens passwordmanager.ui to javafx.fxml;
 }

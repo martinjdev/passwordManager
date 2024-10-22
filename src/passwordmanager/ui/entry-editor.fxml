@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="form-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="passwordmanager.ui.EntryEditorController">
+    <top>
+        <HBox styleClass="top-bar">
+            <Label styleClass="app-title" text="Password Manager"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cancel" cancelButton="true" onAction="#onCancel"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox styleClass="form-column">
+            <Label fx:id="title" styleClass="entry-title"/>
+            <VBox styleClass="field">
+                <Label styleClass="field-label" text="Website or app"/>
+                <TextField fx:id="site" promptText="github.com"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label styleClass="field-label" text="Username or email"/>
+                <TextField fx:id="username"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label styleClass="field-label" text="Password"/>
+                <HBox styleClass="password-row">
+                    <StackPane HBox.hgrow="ALWAYS">
+                        <PasswordField fx:id="password"/>
+                        <TextField fx:id="passwordShown" styleClass="password-value"/>
+                    </StackPane>
+                    <Button fx:id="reveal" text="Show" onAction="#onReveal"/>
+                    <Button text="Generate" onAction="#onGenerate"/>
+                </HBox>
+            </VBox>
+            <HBox styleClass="actions">
+                <Button styleClass="primary" text="Save" defaultButton="true" onAction="#onSave"/>
+            </HBox>
+            <Label fx:id="error" styleClass="error" wrapText="true" visible="false"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="vault-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="passwordmanager.ui.VaultController">
+    <top>
+        <HBox styleClass="top-bar">
+            <Label styleClass="app-title" text="Password Manager"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button styleClass="primary" text="New entry" onAction="#onNew"/>
+            <Button text="Generator" onAction="#onGenerator"/>
+            <Button text="Lock" onAction="#onLock"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox styleClass="sidebar">
+            <StackPane styleClass="search-box">
+                <TextField fx:id="search" promptText="Search sites and usernames"/>
+            </StackPane>
+            <ListView fx:id="list" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="count" styleClass="count"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane styleClass="detail-area">
+            <VBox fx:id="details" styleClass="details">
+                <Label fx:id="siteTitle" styleClass="entry-title" wrapText="true"/>
+                <VBox styleClass="field">
+                    <Label styleClass="field-label" text="Username"/>
+                    <HBox styleClass="value-row">
+                        <Label fx:id="usernameValue" styleClass="value" wrapText="true"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="copyUsername" text="Copy" onAction="#onCopyUsername"/>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="field">
+                    <Label styleClass="field-label" text="Password"/>
+                    <HBox styleClass="value-row">
+                        <Label fx:id="passwordValue" styleClass="value, password-value" wrapText="true"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="reveal" text="Show" onAction="#onReveal"/>
+                        <Button text="Copy" onAction="#onCopyPassword"/>
+                    </HBox>
+                </VBox>
+                <HBox fx:id="actions" styleClass="actions">
+                    <Button text="Edit" onAction="#onEdit"/>
+                    <Button fx:id="delete" styleClass="danger" text="Delete" onAction="#onDelete"/>
+                </HBox>
+                <HBox fx:id="confirmDelete" styleClass="actions, confirm">
+                    <Label fx:id="confirmText" styleClass="confirm-text"/>
+                    <Button styleClass="danger, solid" text="Delete" onAction="#onConfirmDelete"/>
+                    <Button fx:id="keep" text="Cancel" onAction="#onKeep"/>
+                </HBox>
+            </VBox>
+            <VBox fx:id="emptyVault" styleClass="empty-vault">
+                <Label styleClass="entry-title" text="No entries yet"/>
+                <Button styleClass="primary" text="New entry" onAction="#onNew"/>
+            </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox styleClass="status-bar">
+            <Label fx:id="status" styleClass="status"/>
+        </HBox>
+    </bottom>
+</BorderPane>
