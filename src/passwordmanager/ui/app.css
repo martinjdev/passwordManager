@@ -1,28 +1,420 @@
-/* Layout only. Colors and controls use the default JavaFX (Modena) look. */
+/* Styles for all screens. SealView.java draws with the same ink and green. */
 
-.title { -fx-font-size: 24px; -fx-font-weight: bold; }
-.app-title { -fx-font-size: 15px; -fx-font-weight: bold; }
-.entry-title { -fx-font-size: 18px; -fx-font-weight: bold; }
-.field-label, .entry-site { -fx-font-weight: bold; }
-.hint, .count, .status, .entry-user { -fx-font-size: 11px; -fx-text-fill: #666666; }
-.list-cell:filled:selected .label { -fx-text-fill: -fx-selection-bar-text; }
-.muted, .empty-state { -fx-text-fill: #666666; }
-.error, .confirm-text { -fx-text-fill: #B00020; }
-.value { -fx-font-size: 14px; }
-.password-value, .generated { -fx-font-family: monospace; }
-.generated { -fx-font-size: 18px; }
+.root {
+    -pm-paper: #E6EAE3;
+    -pm-paper-light: #F3F5F0;
+    -pm-ink: #1B2A41;
+    -pm-ink-hover: #2A3D5C;
+    -pm-green: #2E6B57;
+    -pm-muted: #56627A;
+    -pm-rule: #BAC3B8;
+    -pm-oxblood: #8E2430;
+    -pm-hover: rgba(27, 42, 65, 0.07);
+    -pm-hover-soft: rgba(27, 42, 65, 0.05);
+    -pm-pressed: rgba(27, 42, 65, 0.14);
+    -pm-prompt: #8A93A3;
+    -pm-highlight: #C9DED4;
 
-.lock-form { -fx-pref-width: 380px; -fx-spacing: 14px; -fx-padding: 32px; }
-.field { -fx-spacing: 4px; }
+    /* Modena base colors */
+    -fx-base: #DCE1D8;
+    -fx-background: -pm-paper;
+    -fx-control-inner-background: -pm-paper-light;
+    -fx-accent: -pm-green;
+    -fx-focus-color: -pm-green;
+    -fx-faint-focus-color: transparent;
+    -fx-text-base-color: -pm-ink;
+    -fx-text-background-color: -pm-ink;
+    -fx-mark-color: -pm-paper-light;
 
-.top-bar { -fx-alignment: center-left; -fx-spacing: 8px; -fx-padding: 10px 14px; }
-.sidebar { -fx-pref-width: 280px; -fx-min-width: 240px; -fx-spacing: 8px; -fx-padding: 0 0 8px 14px; }
-.details, .empty-vault { -fx-padding: 16px 28px; -fx-spacing: 16px; -fx-max-width: 600px; }
-.detail-area { -fx-alignment: top-left; }
-.value-row, .actions, .password-row { -fx-alignment: center-left; -fx-spacing: 6px; }
-.status-bar { -fx-padding: 6px 14px; -fx-min-height: 28px; }
-.empty-state { -fx-padding: 12px; }
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 14px;
+    -fx-background-color: -pm-paper;
+}
 
-.form-column { -fx-padding: 16px 28px; -fx-spacing: 14px; -fx-max-width: 560px; }
-.label-row { -fx-alignment: baseline-left; }
-.options { -fx-hgap: 16px; -fx-vgap: 8px; }
+.label {
+    -fx-text-fill: -pm-ink;
+}
+
+/* Type */
+
+.title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.app-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.entry-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.lede {
+    -fx-text-fill: -pm-muted;
+    -fx-line-spacing: 3px;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+}
+
+.hint, .count, .status {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pm-muted;
+}
+
+.error {
+    -fx-text-fill: -pm-oxblood;
+}
+
+.muted {
+    -fx-text-fill: -pm-muted;
+}
+
+.value {
+    -fx-font-size: 18px;
+}
+
+.password-value, .generated {
+    -fx-font-family: "Atkinson Hyperlegible Mono";
+}
+
+/* Buttons */
+
+.button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-border-color: -pm-ink;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-padding: 7px 14px;
+    -fx-text-fill: -pm-ink;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -pm-hover;
+}
+
+.button:armed {
+    -fx-background-color: -pm-pressed;
+}
+
+.button.primary {
+    -fx-background-color: -pm-ink;
+    -fx-text-fill: -pm-paper-light;
+}
+
+.button.primary:hover {
+    -fx-background-color: -pm-ink-hover;
+    -fx-border-color: -pm-ink-hover;
+}
+
+.button.danger {
+    -fx-border-color: -pm-oxblood;
+    -fx-text-fill: -pm-oxblood;
+}
+
+.button.danger.solid {
+    -fx-background-color: -pm-oxblood;
+    -fx-text-fill: -pm-paper-light;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Focus ring */
+.button:focused {
+    -fx-border-color: -pm-ink, -pm-green;
+    -fx-border-width: 1px, 2px;
+    -fx-border-insets: 0, -4px;
+    -fx-border-radius: 4px, 7px;
+}
+
+.button.danger:focused {
+    -fx-border-color: -pm-oxblood, -pm-green;
+}
+
+/* Text fields */
+
+.text-field {
+    -fx-background-color: -pm-paper-light;
+    -fx-background-radius: 4px;
+    -fx-border-color: -pm-rule;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-padding: 8px 10px;
+    -fx-text-fill: -pm-ink;
+    -fx-prompt-text-fill: -pm-prompt;
+    -fx-highlight-fill: -pm-highlight;
+    -fx-highlight-text-fill: -pm-ink;
+}
+
+.text-field:focused {
+    -fx-border-color: -pm-green;
+    -fx-border-width: 2px;
+    -fx-padding: 7px 9px; /* offset the thicker border */
+}
+
+.generated {
+    -fx-font-size: 24px;
+    -fx-padding: 14px 16px;
+    -fx-background-color: -pm-paper-light;
+}
+
+.generated:focused {
+    -fx-padding: 13px 15px;
+}
+
+/* Lock screens */
+
+.lock-screen {
+    -fx-background-color: -pm-paper;
+}
+
+.seal-panel {
+    -fx-padding: 48px;
+    -fx-border-color: transparent -pm-rule transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.lock-side {
+    -fx-pref-width: 440px;
+    -fx-min-width: 400px;
+    -fx-max-width: 440px;
+}
+
+.lock-form {
+    -fx-padding: 56px 64px 32px 56px;
+    -fx-spacing: 16px;
+    -fx-alignment: center-left;
+}
+
+.lock-form .primary {
+    -fx-padding: 10px 22px;
+}
+
+.field {
+    -fx-spacing: 6px;
+}
+
+/* Vault */
+
+.top-bar {
+    -fx-alignment: center-left;
+    -fx-spacing: 10px;
+    -fx-padding: 12px 20px;
+    -fx-border-color: transparent transparent -pm-rule transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.seal-mark {
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-pref-width: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+}
+
+.sidebar {
+    -fx-pref-width: 300px;
+    -fx-min-width: 260px;
+    -fx-padding: 16px 0 0 0;
+    -fx-border-color: transparent -pm-rule transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.search-box {
+    -fx-padding: 0 16px;
+}
+
+.count {
+    -fx-padding: 10px 16px;
+    -fx-border-color: -pm-rule transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 12px 0 0 0;
+    -fx-border-width: 0;
+}
+
+.list-view:focused {
+    -fx-background-color: transparent;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 16px 10px 16px;
+    -fx-border-color: transparent transparent -pm-rule transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.list-cell:empty {
+    -fx-border-width: 0;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: -pm-hover-soft;
+}
+
+.list-cell:filled:selected,
+.list-view:focused .list-cell:filled:selected {
+    -fx-background-color: -pm-paper-light;
+    -fx-border-color: transparent transparent -pm-rule -pm-green;
+    -fx-border-width: 0 0 1px 4px;
+    -fx-padding: 10px 16px 10px 12px;
+}
+
+.entry-site {
+    -fx-font-weight: bold;
+}
+
+.entry-user {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pm-muted;
+}
+
+.details {
+    -fx-padding: 36px 48px;
+    -fx-spacing: 24px;
+    -fx-max-width: 640px;
+    -fx-alignment: top-left;
+}
+
+.detail-area {
+    -fx-alignment: top-left;
+}
+
+.value-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 8px;
+    -fx-padding: 0 0 10px 0;
+    -fx-border-color: transparent transparent -pm-rule transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.actions {
+    -fx-alignment: center-left;
+    -fx-spacing: 10px;
+    -fx-padding: 8px 0 0 0;
+}
+
+.confirm-text {
+    -fx-text-fill: -pm-oxblood;
+    -fx-font-weight: bold;
+    -fx-padding: 0 6px 0 0;
+}
+
+.empty-state {
+    -fx-text-fill: -pm-muted;
+    -fx-padding: 24px 16px;
+}
+
+.empty-vault {
+    -fx-padding: 36px 48px;
+    -fx-spacing: 14px;
+    -fx-max-width: 520px;
+    -fx-alignment: top-left;
+}
+
+.status-bar {
+    -fx-padding: 8px 20px;
+    -fx-min-height: 34px;
+    -fx-alignment: center-left;
+    -fx-border-color: -pm-rule transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Editor and generator */
+
+.form-column {
+    -fx-padding: 36px 48px;
+    -fx-spacing: 20px;
+    -fx-max-width: 620px;
+}
+
+.password-row {
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+}
+
+.label-row {
+    -fx-alignment: baseline-left;
+}
+
+.options {
+    -fx-hgap: 22px;
+    -fx-vgap: 10px;
+}
+
+.check-box {
+    -fx-text-fill: -pm-ink;
+}
+
+.check-box > .box {
+    -fx-background-color: -pm-ink, -pm-paper-light;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 3px, 2px;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: -pm-ink, -pm-ink;
+}
+
+.check-box:focused > .box {
+    -fx-background-color: -pm-green, -pm-ink, -pm-paper-light;
+    -fx-background-insets: -3px, 0, 1px;
+    -fx-background-radius: 5px, 3px, 2px;
+}
+
+.check-box:selected:focused > .box {
+    -fx-background-color: -pm-green, -pm-ink, -pm-ink;
+}
+
+.slider .track {
+    -fx-background-color: -pm-rule;
+    -fx-background-insets: 0;
+    -fx-background-radius: 2px;
+    -fx-pref-height: 4px;
+}
+
+.slider .thumb {
+    -fx-background-color: -pm-ink;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9px;
+    -fx-padding: 9px;
+}
+
+.slider:focused .thumb {
+    -fx-background-color: -pm-green, -pm-ink;
+    -fx-background-insets: -3px, 0;
+    -fx-background-radius: 12px, 9px;
+}
+
+/* Scroll bars */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -pm-rule;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 2px;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}

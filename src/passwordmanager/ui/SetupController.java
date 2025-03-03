@@ -18,6 +18,7 @@ public final class SetupController {
     private final App app;
     private final byte[] salt = Vault.newSalt();
 
+    @FXML private SealView seal;
     @FXML private PasswordField password;
     @FXML private PasswordField confirm;
     @FXML private Button create;
@@ -29,6 +30,7 @@ public final class SetupController {
 
     @FXML
     private void initialize() {
+        seal.setSeed(salt);
         password.textProperty().addListener((obs, old, text) -> error.setVisible(false));
         confirm.textProperty().addListener((obs, old, text) -> error.setVisible(false));
         Platform.runLater(password::requestFocus);

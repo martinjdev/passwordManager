@@ -3,24 +3,31 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import passwordmanager.ui.SealView?>
 
-<StackPane styleClass="lock-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="passwordmanager.ui.SetupController">
-    <VBox styleClass="lock-form" maxWidth="-Infinity" maxHeight="-Infinity">
-        <Label styleClass="title" text="Create your vault"/>
-        <Label wrapText="true" text="The master password can't be recovered if you forget it."/>
-        <VBox styleClass="field">
-            <Label styleClass="field-label" text="Master password"/>
-            <PasswordField fx:id="password"/>
-            <Label styleClass="hint" text="At least 12 characters"/>
+<HBox styleClass="lock-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="passwordmanager.ui.SetupController">
+    <StackPane styleClass="seal-panel" HBox.hgrow="ALWAYS">
+        <SealView fx:id="seal"/>
+    </StackPane>
+    <StackPane styleClass="lock-side">
+        <VBox styleClass="lock-form">
+            <Label styleClass="title" text="Create your vault"/>
+            <Label styleClass="lede" wrapText="true" text="The master password can't be recovered if you forget it."/>
+            <VBox styleClass="field">
+                <Label styleClass="field-label" text="Master password"/>
+                <PasswordField fx:id="password"/>
+                <Label styleClass="hint" wrapText="true" text="At least 12 characters"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label styleClass="field-label" text="Confirm master password"/>
+                <PasswordField fx:id="confirm"/>
+            </VBox>
+            <Button fx:id="create" styleClass="primary" text="Create vault" defaultButton="true" onAction="#onCreate"/>
+            <Label fx:id="error" styleClass="error" wrapText="true" visible="false"/>
         </VBox>
-        <VBox styleClass="field">
-            <Label styleClass="field-label" text="Confirm master password"/>
-            <PasswordField fx:id="confirm"/>
-        </VBox>
-        <Button fx:id="create" text="Create vault" defaultButton="true" onAction="#onCreate"/>
-        <Label fx:id="error" styleClass="error" wrapText="true" visible="false"/>
-    </VBox>
-</StackPane>
+    </StackPane>
+</HBox>

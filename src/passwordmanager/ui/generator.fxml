@@ -10,11 +10,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import passwordmanager.ui.SealView?>
 
 <BorderPane styleClass="form-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="passwordmanager.ui.GeneratorController">
     <top>
         <HBox styleClass="top-bar">
+            <SealView fx:id="seal" styleClass="seal-mark"/>
             <Label styleClass="app-title" text="Password Manager"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Back to vault" cancelButton="true" onAction="#onBack"/>

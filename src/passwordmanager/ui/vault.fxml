@@ -9,11 +9,13 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import passwordmanager.ui.SealView?>
 
 <BorderPane styleClass="vault-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="passwordmanager.ui.VaultController">
     <top>
         <HBox styleClass="top-bar">
+            <SealView fx:id="seal" styleClass="seal-mark"/>
             <Label styleClass="app-title" text="Password Manager"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button styleClass="primary" text="New entry" onAction="#onNew"/>

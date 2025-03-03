@@ -18,6 +18,7 @@ public final class EntryEditorController {
     private final PasswordGenerator generator = new PasswordGenerator();
     private Entry original;
 
+    @FXML private SealView seal;
     @FXML private Label title;
     @FXML private TextField site;
     @FXML private TextField username;
@@ -32,6 +33,7 @@ public final class EntryEditorController {
 
     @FXML
     private void initialize() {
+        seal.setSeed(app.vault().salt());
         passwordShown.textProperty().bindBidirectional(password.textProperty());
         for (TextField field : new TextField[] {site, username, password}) {
             field.textProperty().addListener((obs, old, text) -> error.setVisible(false));

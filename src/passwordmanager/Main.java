@@ -1,13 +1,24 @@
 package passwordmanager;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Locale;
 
 import javafx.application.Application;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import passwordmanager.ui.App;
 
 public final class Main extends Application {
+
+    private static final List<String> FONTS = List.of(
+            "AtkinsonHyperlegible-Regular.ttf",
+            "AtkinsonHyperlegible-Bold.ttf",
+            "AtkinsonHyperlegibleMono-Regular.ttf",
+            "AtkinsonHyperlegibleMono-Medium.ttf");
 
     public static void main(String[] args) {
         launch(args);
@@ -15,6 +26,7 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        loadFonts();
         new App(stage, vaultLocation()).start();
     }
 
@@ -41,5 +53,17 @@ public final class Main extends Application {
         String xdg = System.getenv(xdgVariable);
         Path base = xdg != null && !xdg.isBlank() ? Path.of(xdg) : home.resolve(xdgDefault);
         return base.resolve("password-manager");
+    }
+
+    private static void loadFonts() {
+        for (String font : FONTS) {
+            try (InputStream in = App.class.getResourceAsStream("fonts/" + font)) {
+                if (in == null || Font.loadFont(in, 14) == null) {
+                    throw new IllegalStateException("Couldn't load font " + font);
+                }
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
     }
 }

@@ -1,5 +1,6 @@
 package passwordmanager.ui;
 
+import java.io.IOException;
 import java.util.Arrays;
 
 import javafx.application.Platform;
@@ -16,6 +17,7 @@ public final class UnlockController {
 
     private final App app;
 
+    @FXML private SealView seal;
     @FXML private PasswordField password;
     @FXML private Button unlock;
     @FXML private Label message;
@@ -26,6 +28,13 @@ public final class UnlockController {
 
     @FXML
     private void initialize() {
+        try {
+            seal.setSeed(Vault.readSalt(app.vaultFile()));
+        } catch (IOException e) {
+            showError("Unrecognized vault file");
+            password.setDisable(true);
+            unlock.setDisable(true);
+        }
         password.textProperty().addListener((obs, old, text) -> {
             if (!text.isEmpty()) {
                 message.setVisible(false);

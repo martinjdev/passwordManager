@@ -18,6 +18,7 @@ public final class GeneratorController {
     private final App app;
     private final PasswordGenerator generator = new PasswordGenerator();
 
+    @FXML private SealView seal;
     @FXML private TextField output;
     @FXML private Label strength;
     @FXML private Slider length;
@@ -35,6 +36,7 @@ public final class GeneratorController {
 
     @FXML
     private void initialize() {
+        seal.setSeed(app.vault().salt());
         length.setMin(PasswordGenerator.MIN_LENGTH);
         length.setMax(PasswordGenerator.MAX_LENGTH);
         length.setValue(Options.DEFAULT.length());

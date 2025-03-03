@@ -32,6 +32,7 @@ public final class VaultController {
     private final PauseTransition statusTimer = new PauseTransition(Duration.seconds(10));
     private final Label listPlaceholder = new Label();
 
+    @FXML private SealView seal;
     @FXML private TextField search;
     @FXML private ListView<Entry> list;
     @FXML private Label count;
@@ -55,6 +56,7 @@ public final class VaultController {
 
     @FXML
     private void initialize() {
+        seal.setSeed(app.vault().salt());
         entries.setAll(app.vault().entries());
         SortedList<Entry> sorted = new SortedList<>(filtered,
                 Comparator.comparing((Entry e) -> e.site().toLowerCase(Locale.ROOT))
