@@ -20,6 +20,7 @@
             <Label styleClass="app-title" text="Password Manager"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Back to vault" cancelButton="true" onAction="#onBack"/>
+            <Button styleClass="theme-toggle"/>
         </HBox>
     </top>
     <center>

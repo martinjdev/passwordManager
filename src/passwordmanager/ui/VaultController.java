@@ -4,7 +4,10 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.Locale;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -17,8 +20,12 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Arc;
 import javafx.util.Duration;
+import passwordmanager.twofactor.Totp;
 import passwordmanager.vault.Entry;
 
 /** Main screen: entry list, search, and the selected entry. */
@@ -31,6 +38,8 @@ public final class VaultController {
     private final FilteredList<Entry> filtered = new FilteredList<>(entries);
     private final PauseTransition statusTimer = new PauseTransition(Duration.seconds(10));
     private final Label listPlaceholder = new Label();
+    private final Timeline totpTicker = new Timeline(new KeyFrame(Duration.millis(200), event -> updateTotp()));
+    private Totp.Spec totpSpec;
 
     @FXML private SealView seal;
     @FXML private TextField search;
@@ -43,6 +52,11 @@ public final class VaultController {
     @FXML private Button copyUsername;
     @FXML private Label passwordValue;
     @FXML private Button reveal;
+    @FXML private VBox totpSection;
+    @FXML private Label totpCode;
+    @FXML private Arc totpArc;
+    @FXML private Label totpSeconds;
+    @FXML private Button copyTotp;
     @FXML private HBox actions;
     @FXML private HBox confirmDelete;
     @FXML private Label confirmText;
@@ -69,6 +83,12 @@ public final class VaultController {
         list.getSelectionModel().selectedItemProperty().addListener((obs, old, entry) -> showDetails(entry));
         search.textProperty().addListener((obs, old, text) -> applyFilter(text));
         statusTimer.setOnFinished(event -> status.setText(""));
+        totpTicker.setCycleCount(Animation.INDEFINITE);
+        details.sceneProperty().addListener((obs, old, scene) -> {
+            if (scene == null) {
+                totpTicker.stop();
+            }
+        });
         applyFilter("");
         Platform.runLater(search::requestFocus);
     }
@@ -120,6 +140,46 @@ public final class VaultController {
         }
         copyUsername.setDisable(!hasUsername);
         setRevealed(false);
+        showTotp(entry);
+    }
+
+    private void showTotp(Entry entry) {
+        totpSection.setVisible(entry.hasTotp());
+        totpSection.setManaged(entry.hasTotp());
+        totpTicker.stop();
+        totpSpec = null;
+        if (entry.hasTotp()) {
+            try {
+                totpSpec = Totp.parse(entry.totp());
+            } catch (IllegalArgumentException e) {
+                totpCode.setText("Invalid 2FA key");
+            }
+            totpArc.setVisible(totpSpec != null);
+            copyTotp.setDisable(totpSpec == null);
+            totpSeconds.setText("");
+            if (totpSpec != null) {
+                updateTotp();
+                totpTicker.play();
+            }
+        }
+    }
+
+    private void updateTotp() {
+        if (totpSpec == null) {
+            return;
+        }
+        long millis = System.currentTimeMillis();
+        long seconds = millis / 1000;
+        String code = totpSpec.codeAt(seconds);
+        totpCode.setText(code.substring(0, code.length() / 2) + " " + code.substring(code.length() / 2));
+        double remaining = totpSpec.period() - (millis / 1000.0) % totpSpec.period();
+        totpArc.setLength(-360 * remaining / totpSpec.period());
+        int left = totpSpec.secondsLeft(seconds);
+        totpSeconds.setText(left + " s");
+        totpArc.getStyleClass().remove("ending");
+        if (left <= 5) {
+            totpArc.getStyleClass().add("ending");
+        }
     }
 
     private Entry selected() {
@@ -147,6 +207,13 @@ public final class VaultController {
     private void onCopyPassword() {
         app.clipboard().copySecret(selected().password());
         showStatus("Password copied, clears in " + ClipboardGuard.CLEAR_AFTER_SECONDS + "s");
+    }
+
+    @FXML
+    private void onCopyTotp() {
+        long now = System.currentTimeMillis() / 1000;
+        app.clipboard().copySecret(totpSpec.codeAt(now));
+        showStatus("2FA code copied");
     }
 
     @FXML
@@ -203,15 +270,19 @@ public final class VaultController {
         confirmDelete.setManaged(confirming);
     }
 
-    /** List cell: site and username. */
+    /** List cell: site, username, and a 2FA tag. */
     private static final class EntryCell extends ListCell<Entry> {
         private final Label site = new Label();
+        private final Label tag = new Label("2FA");
         private final Label username = new Label();
-        private final VBox box = new VBox(2, site, username);
+        private final Region spacer = new Region();
+        private final VBox box = new VBox(2, new HBox(6, site, spacer, tag), username);
 
         EntryCell() {
             site.getStyleClass().add("entry-site");
+            tag.getStyleClass().add("tag");
             username.getStyleClass().add("entry-user");
+            HBox.setHgrow(spacer, Priority.ALWAYS);
         }
 
         @Override
@@ -221,6 +292,7 @@ public final class VaultController {
                 setGraphic(null);
             } else {
                 site.setText(entry.site());
+                tag.setVisible(entry.hasTotp());
                 username.setText(entry.username().isEmpty() ? "No username" : entry.username());
                 setGraphic(box);
             }

@@ -11,6 +11,7 @@ import javafx.application.Application;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import passwordmanager.ui.App;
+import passwordmanager.ui.Settings;
 
 public final class Main extends Application {
 
@@ -27,7 +28,7 @@ public final class Main extends Application {
     @Override
     public void start(Stage stage) {
         loadFonts();
-        new App(stage, vaultLocation()).start();
+        new App(stage, vaultLocation(), new Settings(settingsLocation())).start();
     }
 
     /** {@code $PM_VAULT} if set, otherwise the per-user data folder. */
@@ -37,6 +38,10 @@ public final class Main extends Application {
             return Path.of(override);
         }
         return appFolder("XDG_DATA_HOME", ".local/share").resolve("vault.dat");
+    }
+
+    static Path settingsLocation() {
+        return appFolder("XDG_CONFIG_HOME", ".config").resolve("settings.properties");
     }
 
     // XDG on Linux, %APPDATA% on Windows, Application Support on macOS

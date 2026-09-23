@@ -7,7 +7,6 @@ import java.util.function.DoubleUnaryOperator;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Region;
-import javafx.scene.paint.Color;
 
 /**
  * Draws a line-art seal whose shape is derived from the vault's salt, so each vault has its
@@ -16,11 +15,10 @@ import javafx.scene.paint.Color;
 public final class SealView extends Region {
 
     private static final int STEPS = 1800;
-    private static final Color INK = Color.web("#1B2A41");
-    private static final Color GREEN = Color.web("#2E6B57");
 
     private final Canvas canvas = new Canvas();
     private long seed;
+    private Palette palette = Palette.LIGHT;
 
     public SealView() {
         getStyleClass().add("seal");
@@ -29,6 +27,11 @@ public final class SealView extends Region {
 
     public void setSeed(byte[] salt) {
         seed = ByteBuffer.wrap(salt).getLong();
+        draw();
+    }
+
+    void setPalette(Palette palette) {
+        this.palette = palette;
         draw();
     }
 
@@ -60,7 +63,7 @@ public final class SealView extends Region {
         double depth = radius * (0.06 + 0.03 * random.nextDouble());
         int lobes = 3 + random.nextInt(4);
         double swell = radius * (0.02 + 0.02 * random.nextDouble());
-        g.setStroke(GREEN);
+        g.setStroke(palette.green());
         for (int s = 0; s < strands; s++) {
             double phase = 2 * Math.PI * s / strands;
             ring(g, cx, cy, t -> radius * 0.84 + depth * Math.sin(waves * t + phase) + swell * Math.cos(lobes * t));
@@ -71,7 +74,7 @@ public final class SealView extends Region {
         int layers = 8 + random.nextInt(5);
         double mid = radius * (0.58 + 0.04 * random.nextDouble());
         double reach = radius * (0.10 + 0.04 * random.nextDouble());
-        g.setStroke(INK);
+        g.setStroke(palette.ink());
         for (int s = 0; s < (small ? 0 : layers); s++) {
             double phase = 2 * Math.PI * s / layers;
             ring(g, cx, cy, t -> mid + reach * Math.sin(petals * t + phase) + swell * Math.cos(lobes * t));
@@ -82,14 +85,14 @@ public final class SealView extends Region {
         int copies = small ? 3 : 6 + random.nextInt(4);
         double core = radius * (0.22 + 0.04 * random.nextDouble());
         double spike = radius * (0.12 + 0.04 * random.nextDouble());
-        g.setStroke(GREEN);
+        g.setStroke(palette.green());
         for (int s = 0; s < copies; s++) {
             double phase = 2 * Math.PI * s / (copies * points);
             ring(g, cx, cy, t -> core + spike * Math.cos(points * (t + phase)));
         }
 
         // Border
-        g.setStroke(INK);
+        g.setStroke(palette.ink());
         g.strokeOval(cx - radius, cy - radius, radius * 2, radius * 2);
         double inset = radius * 0.965;
         g.strokeOval(cx - inset, cy - inset, inset * 2, inset * 2);

@@ -19,6 +19,7 @@
             <Label styleClass="app-title" text="Password Manager"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Cancel" cancelButton="true" onAction="#onCancel"/>
+            <Button styleClass="theme-toggle"/>
         </HBox>
     </top>
     <center>
@@ -42,6 +43,10 @@
                     <Button fx:id="reveal" text="Show" onAction="#onReveal"/>
                     <Button text="Generate" onAction="#onGenerate"/>
                 </HBox>
+            </VBox>
+            <VBox styleClass="field">
+                <Label styleClass="field-label" text="2FA key (optional)"/>
+                <PasswordField fx:id="totp" promptText="Base32 key or otpauth:// URI"/>
             </VBox>
             <HBox styleClass="actions">
                 <Button styleClass="primary" text="Save" defaultButton="true" onAction="#onSave"/>

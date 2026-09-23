@@ -1,0 +1,19 @@
+/* Dark theme. Loaded on top of app.css; overrides colors only. */
+
+.root {
+    -pm-paper: #141B26;
+    -pm-paper-light: #1C2533;
+    -pm-ink: #E4E8E1;
+    -pm-ink-hover: #C9CFC6;
+    -pm-green: #6FB59A;
+    -pm-muted: #9AA6B8;
+    -pm-rule: #334155;
+    -pm-oxblood: #E07A82;
+    -pm-hover: rgba(228, 232, 225, 0.08);
+    -pm-hover-soft: rgba(228, 232, 225, 0.05);
+    -pm-pressed: rgba(228, 232, 225, 0.15);
+    -pm-prompt: #6E7A8C;
+    -pm-highlight: #2F5A4C;
+
+    -fx-base: #2A3445;
+}

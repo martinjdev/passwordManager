@@ -4,7 +4,7 @@ A local password manager written in Java with JavaFX. Everything is stored in on
 
 ![Vault screen](docs/screenshots/vault.png)
 
-<img src="docs/screenshots/setup.png" width="49%" alt="Setup screen"> <img src="docs/screenshots/unlock.png" width="49%" alt="Unlock screen">
+<img src="docs/screenshots/unlock.png" width="49%" alt="Unlock screen"> <img src="docs/screenshots/vault-dark.png" width="49%" alt="Vault screen, dark theme">
 <img src="docs/screenshots/editor.png" width="49%" alt="Entry editor"> <img src="docs/screenshots/generator.png" width="49%" alt="Password generator">
 
 ## Features
@@ -12,9 +12,11 @@ A local password manager written in Java with JavaFX. Everything is stored in on
 - Master password set on first launch; the vault is encrypted with a key derived from it
 - Add, edit, delete and search entries
 - Passwords are masked until shown; copied passwords are cleared from the clipboard after 30 seconds
+- TOTP 2FA codes from a Base32 key or `otpauth://` URI
 - Password generator (8 to 64 characters, selectable character sets)
 - Locks after 5 minutes of inactivity
-- The lock screens show a seal generated from the vault's salt, so each vault has its own pattern
+- Light and dark themes
+- The unlock screen shows a seal generated from the vault's salt, with a dot orbiting it for each entry (shown after the first unlock of a session; the count is never written to disk)
 
 ## Security
 
@@ -30,20 +32,21 @@ Limitations:
 
 - Decrypted entries are Java strings, which can't be reliably wiped from memory
 - PBKDF2 is used instead of Argon2id because it ships with the JDK
+- 2FA keys are stored in the same vault as the passwords, so unlocking the vault gives access to both factors
 - No master password change or export yet
 
 ### File format
 
 ```
 offset  size  field
-0       4     magic "PMV1"
+0       4     magic "PMV2" (PMV1 files are read and upgraded on the next save)
 4       4     PBKDF2 iteration count, big-endian
 8       16    salt
 24      12    IV
 36      ...   AES-256-GCM ciphertext and 16-byte tag
 ```
 
-The plaintext is an entry count followed by site, username and password for each entry, written with `DataOutputStream`.
+The plaintext is an entry count followed by site, username, password and 2FA key for each entry, written with `DataOutputStream`.
 
 ## Running
 
@@ -68,6 +71,7 @@ PM_VAULT=/tmp/test.dat ./run.sh
 src/passwordmanager/
   Main.java
   vault/       encryption and file storage
+  twofactor/   TOTP
   generator/   password generation
   ui/          FXML views, controllers, styles, fonts
 ```

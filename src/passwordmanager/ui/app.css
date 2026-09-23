@@ -1,4 +1,4 @@
-/* Styles for all screens. SealView.java draws with the same ink and green. */
+/* Light theme. Canvas colors live in Palette.java. */
 
 .root {
     -pm-paper: #E6EAE3;
@@ -417,4 +417,60 @@
 .scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
     -fx-shape: " ";
     -fx-padding: 0;
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+    -fx-border-color: transparent;
+    -fx-padding: 6px;
+}
+
+.theme-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -pm-ink;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.tooltip {
+    -fx-background-color: -pm-ink;
+    -fx-background-radius: 4px;
+    -fx-text-fill: -pm-paper;
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 12px;
+    -fx-padding: 5px 8px;
+}
+
+/* 2FA */
+
+.totp-code {
+    -fx-font-family: "Atkinson Hyperlegible Mono";
+    -fx-font-size: 24px;
+}
+
+.countdown-track {
+    -fx-fill: transparent;
+    -fx-stroke: -pm-rule;
+    -fx-stroke-width: 2.5;
+}
+
+.countdown {
+    -fx-fill: transparent;
+    -fx-stroke: -pm-green;
+    -fx-stroke-width: 2.5;
+}
+
+.countdown.ending {
+    -fx-stroke: -pm-oxblood;
+}
+
+.tag {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pm-green;
+    -fx-border-color: -pm-green;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0 4px;
 }

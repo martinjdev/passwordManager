@@ -17,7 +17,7 @@ public final class UnlockController {
 
     private final App app;
 
-    @FXML private SealView seal;
+    @FXML private OrbitView orbits;
     @FXML private PasswordField password;
     @FXML private Button unlock;
     @FXML private Label message;
@@ -29,7 +29,8 @@ public final class UnlockController {
     @FXML
     private void initialize() {
         try {
-            seal.setSeed(Vault.readSalt(app.vaultFile()));
+            orbits.setSeed(Vault.readSalt(app.vaultFile()));
+            orbits.setDots(app.lastEntryCount());
         } catch (IOException e) {
             showError("Unrecognized vault file");
             password.setDisable(true);

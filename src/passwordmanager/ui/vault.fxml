@@ -6,9 +6,12 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
 <?import passwordmanager.ui.SealView?>
 
 <BorderPane styleClass="vault-screen" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
@@ -21,6 +24,7 @@
             <Button styleClass="primary" text="New entry" onAction="#onNew"/>
             <Button text="Generator" onAction="#onGenerator"/>
             <Button text="Lock" onAction="#onLock"/>
+            <Button styleClass="theme-toggle"/>
         </HBox>
     </top>
     <left>
@@ -51,6 +55,20 @@
                         <Region HBox.hgrow="ALWAYS"/>
                         <Button fx:id="reveal" text="Show" onAction="#onReveal"/>
                         <Button text="Copy" onAction="#onCopyPassword"/>
+                    </HBox>
+                </VBox>
+                <VBox fx:id="totpSection" styleClass="field">
+                    <Label styleClass="field-label" text="2FA code"/>
+                    <HBox styleClass="value-row">
+                        <Label fx:id="totpCode" styleClass="totp-code"/>
+                        <Pane minWidth="22" minHeight="22" prefWidth="22" prefHeight="22" maxWidth="22" maxHeight="22">
+                            <Circle centerX="11" centerY="11" radius="8" styleClass="countdown-track"/>
+                            <Arc fx:id="totpArc" centerX="11" centerY="11" radiusX="8" radiusY="8"
+                                 startAngle="90" length="-360" type="OPEN" styleClass="countdown"/>
+                        </Pane>
+                        <Label fx:id="totpSeconds" styleClass="hint"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="copyTotp" text="Copy" onAction="#onCopyTotp"/>
                     </HBox>
                 </VBox>
                 <HBox fx:id="actions" styleClass="actions">

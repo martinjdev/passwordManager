@@ -1,6 +1,7 @@
 package passwordmanager.ui;
 
 import java.io.IOException;
+import java.util.Locale;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -9,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import passwordmanager.generator.PasswordGenerator;
+import passwordmanager.twofactor.Totp;
 import passwordmanager.vault.Entry;
 
 /** Add or edit an entry. */
@@ -25,6 +27,7 @@ public final class EntryEditorController {
     @FXML private PasswordField password;
     @FXML private TextField passwordShown;
     @FXML private Button reveal;
+    @FXML private PasswordField totp;
     @FXML private Label error;
 
     public EntryEditorController(App app) {
@@ -35,7 +38,7 @@ public final class EntryEditorController {
     private void initialize() {
         seal.setSeed(app.vault().salt());
         passwordShown.textProperty().bindBidirectional(password.textProperty());
-        for (TextField field : new TextField[] {site, username, password}) {
+        for (TextField field : new TextField[] {site, username, password, totp}) {
             field.textProperty().addListener((obs, old, text) -> error.setVisible(false));
         }
         setRevealed(false);
@@ -50,6 +53,7 @@ public final class EntryEditorController {
             site.setText(entry.site());
             username.setText(entry.username());
             password.setText(entry.password());
+            totp.setText(entry.totp());
         }
     }
 
@@ -77,7 +81,20 @@ public final class EntryEditorController {
             (passwordShown.isVisible() ? passwordShown : password).requestFocus();
             return;
         }
-        Entry entry = new Entry(siteName, username.getText().strip(), password.getText());
+        String key = totp.getText().strip();
+        if (!key.isEmpty()) {
+            try {
+                Totp.parse(key);
+            } catch (IllegalArgumentException e) {
+                showError(e.getMessage());
+                totp.requestFocus();
+                return;
+            }
+            if (!key.regionMatches(true, 0, "otpauth://", 0, 10)) {
+                key = key.replaceAll("\\s", "").toUpperCase(Locale.ROOT);
+            }
+        }
+        Entry entry = new Entry(siteName, username.getText().strip(), password.getText(), key);
         try {
             if (original == null) {
                 app.vault().add(entry);

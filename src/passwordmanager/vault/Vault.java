@@ -37,7 +37,7 @@ import javax.crypto.spec.SecretKeySpec;
  *
  * <pre>
  * Layout (big-endian):
- *   magic       4   "PMV1"
+ *   magic       4   "PMV2" (PMV1 = no 2FA field, read-only, upgraded on next save)
  *   iterations  4   PBKDF2 iterations
  *   salt        16  set once at creation
  *   iv          12  new on every save
@@ -51,7 +51,8 @@ public final class Vault {
     // OWASP recommendation for PBKDF2-HMAC-SHA256
     public static final int ITERATIONS = 600_000;
 
-    private static final byte[] MAGIC = {'P', 'M', 'V', '1'};
+    private static final byte[] MAGIC = {'P', 'M', 'V', '2'};
+    private static final byte[] MAGIC_V1 = {'P', 'M', 'V', '1'};
     private static final int SALT_BYTES = 16;
     private static final int IV_BYTES = 12;
     private static final int KEY_BITS = 256;
@@ -114,7 +115,7 @@ public final class Vault {
             throw new IllegalStateException("AES-GCM is unavailable", e);
         }
         try {
-            return new Vault(file, header.salt(), header.iterations(), key, decodeEntries(plaintext));
+            return new Vault(file, header.salt(), header.iterations(), key, decodeEntries(plaintext, header.version()));
         } finally {
             Arrays.fill(plaintext, (byte) 0);
         }
@@ -251,6 +252,7 @@ public final class Vault {
                 out.writeUTF(entry.site());
                 out.writeUTF(entry.username());
                 out.writeUTF(entry.password());
+                out.writeUTF(entry.totp());
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e); // writeUTF fails on fields over 64 KB
@@ -258,7 +260,7 @@ public final class Vault {
         return bytes.toByteArray();
     }
 
-    private static List<Entry> decodeEntries(byte[] plaintext) throws IOException {
+    private static List<Entry> decodeEntries(byte[] plaintext, int version) throws IOException {
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(plaintext))) {
             int count = in.readInt();
             if (count < 0 || count > MAX_ENTRIES) {
@@ -266,17 +268,18 @@ public final class Vault {
             }
             List<Entry> entries = new ArrayList<>(count);
             for (int i = 0; i < count; i++) {
-                entries.add(new Entry(in.readUTF(), in.readUTF(), in.readUTF()));
+                entries.add(new Entry(in.readUTF(), in.readUTF(), in.readUTF(), version >= 2 ? in.readUTF() : ""));
             }
             return entries;
         }
     }
 
-    private record Header(int iterations, byte[] salt, byte[] iv) {
+    private record Header(int version, int iterations, byte[] salt, byte[] iv) {
 
         static Header parse(byte[] data) throws IOException {
-            if (data.length < HEADER_BYTES + TAG_BITS / 8
-                    || !Arrays.equals(Arrays.copyOf(data, MAGIC.length), MAGIC)) {
+            byte[] magic = Arrays.copyOf(data, MAGIC.length);
+            int version = Arrays.equals(magic, MAGIC) ? 2 : Arrays.equals(magic, MAGIC_V1) ? 1 : 0;
+            if (data.length < HEADER_BYTES + TAG_BITS / 8 || version == 0) {
                 throw new IOException("Unrecognized vault file");
             }
             ByteBuffer buffer = ByteBuffer.wrap(data, MAGIC.length, HEADER_BYTES - MAGIC.length);
@@ -287,7 +290,7 @@ public final class Vault {
             byte[] salt = new byte[SALT_BYTES];
             byte[] iv = new byte[IV_BYTES];
             buffer.get(salt).get(iv);
-            return new Header(iterations, salt, iv);
+            return new Header(version, iterations, salt, iv);
         }
     }
 }
